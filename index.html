@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Scanning Love...</title>
+
+<style>
+body{
+  margin:0;
+  height:100vh;
+  background:black;
+  overflow:hidden;
+  font-family:'Segoe UI',sans-serif;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  color:white;
+}
+
+/* Scanner screen */
+#scannerBox{
+  width:80%;
+  height:60%;
+  border:3px solid #ff4d88;
+  position:relative;
+  overflow:hidden;
+  box-shadow:0 0 20px #ff4d88;
+}
+
+/* Scanner line */
+#scanLine{
+  position:absolute;
+  top:-10%;
+  width:100%;
+  height:6px;
+  background:linear-gradient(to right, transparent, #ff4d88, transparent);
+  animation:scan 4s linear forwards;
+}
+
+@keyframes scan{
+  0%{top:-10%}
+  100%{top:110%}
+}
+
+/* Scanning text */
+#scanText{
+  position:absolute;
+  bottom:10px;
+  width:100%;
+  text-align:center;
+  font-size:1.3em;
+  color:#ffb3d9;
+  animation:blink 1s infinite;
+}
+
+@keyframes blink{
+  0%,100%{opacity:1}
+  50%{opacity:0.4}
+}
+
+/* Love content */
+#content{
+  display:none;
+  text-align:center;
+  animation:fadeIn 3s ease-in-out;
+}
+
+h1{
+  font-size:3em;
+  animation:heartbeat 1.5s infinite;
+}
+
+h2{
+  margin-top:15px;
+}
+
+p{
+  margin-top:25px;
+  font-size:1.4em;
+}
+
+/* Hearts */
+.heart{
+  position:absolute;
+  width:20px;
+  height:20px;
+  background:red;
+  transform:rotate(45deg);
+  animation:float 6s infinite;
+}
+
+.heart::before,.heart::after{
+  content:"";
+  width:20px;
+  height:20px;
+  background:red;
+  border-radius:50%;
+  position:absolute;
+}
+
+.heart::before{top:-10px;left:0}
+.heart::after{left:-10px;top:0}
+
+@keyframes float{
+  0%{bottom:-10%;opacity:0}
+  50%{opacity:1}
+  100%{bottom:110%;opacity:0}
+}
+
+@keyframes heartbeat{
+  0%,100%{transform:scale(1)}
+  50%{transform:scale(1.2)}
+}
+
+@keyframes fadeIn{
+  from{opacity:0}
+  to{opacity:1}
+}
+</style>
+</head>
+
+<body>
+
+<div id="scannerBox">
+  <div id="scanLine"></div>
+  <div id="scanText">Scanning Heart… ❤️</div>
+
+  <div id="content">
+    <h1>I Love You Ritik ❤️</h1>
+    <h2>Forever and Ever ♾️</h2>
+    <p>You Are My Today, My Tomorrow, My Always<br><br>
+    — Your Dipali 💖</p>
+  </div>
+</div>
+
+<script>
+// Show content after scan
+setTimeout(()=>{
+  document.getElementById("scanLine").style.display="none";
+  document.getElementById("scanText").style.display="none";
+  document.getElementById("content").style.display="block";
+  document.body.style.background="linear-gradient(135deg,#ff5f9e,#ffb3d9)";
+},4000);
+
+// Hearts
+for(let i=0;i<30;i++){
+  let h=document.createElement("div");
+  h.className="heart";
+  h.style.left=Math.random()*100+"vw";
+  h.style.animationDuration=(Math.random()*3+4)+"s";
+  document.body.appendChild(h);
+}
+</script>
+
+</body>
+</html>
